@@ -1,0 +1,75 @@
+@font-face{font-family:"DrawFlow Lettering";src:url(font/drawflow-lettering.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(font/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light;--desk:#0d0d0d;--ink:#15161a;--paper:#fff;--soft:#565963;--line:#d6d8de;--blue:#2a3fd0;--red:#d5281e;
+  --title:"DrawFlow Lettering","Bahnschrift","Segoe UI",sans-serif;--text:"Instrument Sans","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--text);overflow-x:clip}
+img,video{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+h1,h2,h3{font-family:var(--title);font-weight:400;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,48px)}h3{font-size:25px;line-height:1.2}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
+.w{max-width:1240px;margin-inline:auto;padding-inline:max(5vw,20px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 22px;border-radius:8px;border:2px solid currentColor;font:600 17px/1.2 var(--text);text-decoration:none;color:inherit;background:none;cursor:pointer}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.on{background:#fff;color:var(--ink);border-color:#fff}
+.btn.on:hover{background:#dfe3ff;border-color:#dfe3ff}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+
+/* first screen: the desk of the film runs on to the edges of the page */
+.top{background:var(--desk);color:#fff}
+.top nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px}
+.name{font:400 25px/1 var(--title);color:inherit;text-decoration:none}
+.top nav div{display:flex;gap:6px 26px;flex-wrap:wrap;justify-content:flex-end}
+.top nav div a{color:#fff;text-decoration:none;padding-block:10px}
+.top nav div a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;padding-bottom:36px}
+.hero h1{font-size:clamp(40px,5.6vw,76px);line-height:1.02}
+.hero p{font-size:20px;line-height:1.5;color:#d3d4d9;max-width:27em;margin:22px 0 30px}
+.film{position:relative;justify-self:center;width:min(100%,calc((100svh - 130px)*.56));min-width:min(100%,330px)}
+.film video{width:100%;aspect-ratio:9/16;background:var(--desk)}
+.film button{position:absolute;right:4%;bottom:1.5%;width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:#0d0d0dcc;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.film button svg{width:18px;height:18px}
+.film .pl,.film.off .pa{display:none}.film.off .pl{display:block}
+
+/* one drawing, four moments */
+.how{padding-block:clamp(56px,8vw,112px)}
+.how .say{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(28px,4vw,52px)}
+.how .say p{color:var(--soft);font-size:19px;max-width:34em}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.8vw,26px);list-style:none}
+.steps img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#eee}
+.steps h3{margin:18px 0 4px}
+.steps p{color:var(--soft)}
+
+/* the channel's own banner, its ink line running edge to edge */
+.banner{background:#fafafa;border-block:1px solid var(--line);overflow:hidden}
+.banner img{width:100%;min-width:1000px;position:relative;left:50%;transform:translateX(-50%);max-width:none}
+
+.app{background:var(--ink);color:#fff}
+.app .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(24px,5vw,80px);padding-block:clamp(56px,8vw,104px)}
+.app p{color:#d3d4d9;font-size:19px}.app p+p{margin-top:16px}
+.app a{color:#b9c3ff}
+.foot{border-top:1px solid #34363f;background:var(--ink);color:#c9cad1;font-size:16px}
+.foot .w{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center;padding-block:26px}
+.foot a{color:#fff;display:inline-block;padding-block:10px}
+.foot span{display:flex;flex-wrap:wrap;gap:0 26px}
+
+/* privacy page */
+.doc{padding-block:clamp(36px,6vw,80px);max-width:1240px}
+.doc h1{font-size:clamp(38px,5vw,60px)}
+.doc>p{color:var(--soft);margin-top:12px;max-width:40em}
+.doc section{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:6px clamp(24px,4vw,64px);border-top:1px solid var(--line);padding-block:26px}
+.doc section:first-of-type{margin-top:40px}
+.doc h2{font-size:25px;line-height:1.2}.doc section p{max-width:42em}
+
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 16px}}
+@media(max-width:700px){
+  .hero,.how .say,.app .w,.doc section{grid-template-columns:minmax(0,1fr)}
+  .hero{padding-top:14px;gap:26px;padding-bottom:20px}.hero p{font-size:18px;margin:16px 0 22px}
+  .film{width:100%;max-width:440px}.top nav{padding-block:14px}.top nav .far{display:none}
+  .banner img{width:190vw;min-width:0;left:0;transform:translateX(-67vw)}
+  .steps h3{font-size:21px;margin-top:12px}.steps p{font-size:16px;line-height:1.45}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
